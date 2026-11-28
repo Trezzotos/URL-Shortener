@@ -20,8 +20,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # GHCR requires lowercase image names, but github.repository keeps the
-      # original case (e.g. "Trezzotos/url-shortener").
       - name: Compute image name
         run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
 
@@ -39,8 +37,6 @@ jobs:
           cache-to: type=gha,mode=max
 
       # ---------- scan ----------
-      # Docker Scout needs a Docker Hub account: add the DOCKERHUB_USERNAME
-      # and DOCKERHUB_TOKEN repository secrets (Settings > Secrets and variables > Actions).
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
         with:
