@@ -1,0 +1,27 @@
+# Version control and CI
+.git
+.gitignore
+.github
+
+# Secrets: they must never end up in the image
+.env
+.env.*
+
+# Python caches and virtual environments
+__pycache__
+*.py[cod]
+.pytest_cache
+.venv
+venv
+
+# Files not needed at runtime
+docker-compose*.yml
+compose*.yml
+nginx
+*.md
+
+# Editors and OS
+.vscode
+.idea
+.DS_Store
+Thumbs.db
