@@ -67,6 +67,7 @@ Secrets such as the database password are never written in the code or in the Co
 │   └── nginx.conf
 ├── .dockerignore
 ├── .env.example
+├── .gitignore
 ├── compose.override.yml
 ├── docker-compose.yml
 ├── Dockerfile
@@ -101,7 +102,7 @@ The `app` directory contains the application source code. In particular:
 
 ### nginx directory
 
-- `nginx.conf`: configures nginx as a reverse proxy. It defines an `upstream` pointing to the `app` service on port $8000$: when the service is scaled, Docker's DNS returns the addresses of all replicas and nginx balances requests among them.
+- `nginx.conf`: configures nginx as a reverse proxy. It defines an `upstream` pointing to the `app` service on port $8000$: when the service is scaled, Docker's DNS returns the addresses of all replicas and nginx balances requests among them. The `resolver` directive points nginx to Docker's embedded DNS (`127.0.0.11`) and the `resolve` parameter makes it re-resolve the name periodically, so new replicas are picked up without restarting nginx.
 
 ### Workflows
 
@@ -109,8 +110,8 @@ The `.github/workflows` directory contains the workflow that implements the CI p
 
 - `build_push.yml`: contains three steps:
   * `build`: builds the application image with Docker Buildx, using the GitHub Actions cache to speed up subsequent builds.
-  * `scan`: scans the image for known vulnerabilities with Docker Scout, failing the job on critical CVEs.
-  * `push`: runs only on the `main` branch and publishes the image to the GitHub Container Registry (GHCR), tagged with both `latest` and the commit SHA. Authentication uses the built-in `GITHUB_TOKEN`, so no extra secret is required.
+  * `scan`: scans the image for known vulnerabilities with Docker Scout, failing the job on critical CVEs that already have a fix. Docker Scout requires a Docker Hub account, whose credentials are read from the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` repository secrets.
+  * `push`: runs only on the `main` branch and publishes the image to the GitHub Container Registry (GHCR), tagged with both `latest` and the commit SHA. Authentication to GHCR uses the built-in `GITHUB_TOKEN`, so no extra secret is required for the push.
 
 ---
 
